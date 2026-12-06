@@ -66,6 +66,31 @@ npm run build      # static site in dist/ (relative paths, deploy anywhere)
 npm run preview    # serve the build
 ```
 
+### On Windows
+
+Install **Node.js 22 LTS** from nodejs.org and **Git for Windows**, then in PowerShell
+(Windows PowerShell 5.1 does not accept `&&`, so run the lines one at a time):
+
+```powershell
+cd $HOME
+git clone https://github.com/coadwithAVI/4d.git
+cd 4d
+git checkout arena/32fded39-4d   # until this work is merged into main
+npm install
+npm run dev
+```
+
+Then open <http://localhost:4173/?canvas>. Two things that trip people up on Windows:
+
+* If PowerShell says *"npm.ps1 cannot be loaded because running scripts is disabled"*, either
+  run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or start `cmd.exe` instead
+  and use the same commands there.
+* If port 4173 is already taken by a forgotten server, find and kill it with
+  `netstat -ano | findstr :4173` and `taskkill /PID <number> /F`.
+
+No Windows-specific dependencies: the app is plain HTML, CSS and JavaScript served by Vite,
+and the terminal version (`npm run measure`) runs anywhere Node runs.
+
 ### If the stage stays empty
 
 The stage is drawn with WebGL2. If the browser will not give it a context — hardware
