@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "measure": "node cli/measure.js",
-    "test": "node --test"
+    "test": "node --test",
+    "build:standalone": "node scripts/build-standalone.mjs"
   },
   "keywords": [
     "4d",

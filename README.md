@@ -66,6 +66,14 @@ npm run build      # static site in dist/ (relative paths, deploy anywhere)
 npm run preview    # serve the build
 ```
 
+### The one-file version — no Node, no server
+
+`npm run build:standalone` bakes the app *and* three.js into a single HTML file,
+`standalone/stack-to-4d.html` (~620 kB). Double-click it: the whole visualiser opens in the
+browser, works offline, from a USB stick, or on a machine with nothing installed — no Node,
+no `npm install`, no dev server. A copy is committed to the repo, so it can also be
+downloaded straight from GitHub. Rebuild it after changing the source.
+
 ### On Windows
 
 Install **Node.js 22 LTS** from nodejs.org and **Git for Windows**, then in PowerShell
@@ -217,6 +225,7 @@ src/viewer.js         three.js scene, materials, bloom, the frame loop
 src/viewer2d.js       the same scene on a 2D canvas, for machines without WebGL2
 src/ui.js             the control panel and the measurement readout
 src/style.css         the styling
+scripts/build-standalone.mjs   makes the single-file version
 cli/measure.js        the terminal version that asks you for the lengths
 test/measures.test.js formulas, geometry sanity, projection invariants
 ```
