@@ -75,6 +75,8 @@ shape list and the measurements still work). The words "Software renderer" in th
 of the stage tell you that is what happened. Add `?canvas` to the URL to force that path
 and compare.
 
+![The same cylinder, drawn by the software renderer](docs/software-renderer.png)
+
 For the smooth version, turn hardware acceleration back on:
 
 * Chrome / Chromium — `chrome://gpu` should say **WebGL: Hardware accelerated**. If it says
