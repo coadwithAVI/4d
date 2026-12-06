@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>stack → 4D · imagine the fourth dimension</title>
+    <meta
+      name="description"
+      content="Imagine the fourth dimension by stacking: a circle becomes a cylinder, a sphere becomes a spherinder. Give a length along every axis and watch the 4D object."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23c084fc' stroke-width='10'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="brand-name">stack<span class="arrow">→</span>4D</span>
+        </div>
+        <p class="tagline">
+          A dimension is just a direction to stack in. Give the object a length along every
+          axis it uses and watch what appears.
+        </p>
+        <div class="dim-badge" id="dimBadge">3D</div>
+      </header>
+
+      <main class="layout">
+        <aside class="panel rail">
+          <section class="block">
+            <h2><span class="step">01</span> Choose the object</h2>
+            <div class="shape-list" id="shapeList" role="group" aria-label="Choose the object"></div>
+            <p class="blurb" id="shapeBlurb"></p>
+          </section>
+
+          <section class="block">
+            <h2><span class="step">02</span> Length along every dimension</h2>
+            <div class="params" id="params"></div>
+          </section>
+
+          <section class="block" id="stackBlock">
+            <h2><span class="step">03</span> The stack</h2>
+            <div class="label-row">
+              <label for="slices">slices drawn</label>
+              <span class="label-right">
+                <output id="slicesOut" for="slices">18</output>
+                <button id="replayBtn" class="mini" type="button" aria-label="Replay the stacking">▶ replay</button>
+              </span>
+            </div>
+            <input id="slices" type="range" min="2" max="40" step="1" value="18" />
+            <div class="progress" aria-hidden="true"><i id="stackBar"></i></div>
+            <p class="blurb" id="stackNote"></p>
+          </section>
+
+          <section class="block" id="rotBlock">
+            <h2><span class="step">04</span> Rotate into the 4th dimension</h2>
+            <p class="blurb tight">
+              These mix w with x, y and z — a move no rigid 3D object can make.
+            </p>
+            <div class="params" id="rotParams"></div>
+            <label class="check">
+              <input id="spin" type="checkbox" />
+              <span>keep spinning</span>
+            </label>
+            <div class="label-row">
+              <label for="eye">4D eye distance</label>
+              <output id="eyeOut" for="eye">2.6</output>
+            </div>
+            <input id="eye" type="range" min="1.4" max="12" step="0.1" value="2.6" />
+            <p class="blurb tight">Small = dramatic foreshortening, large = almost flat.</p>
+            <button id="resetBtn" class="btn ghost" type="button">Reset the view</button>
+            <p class="blurb" id="rotNote"></p>
+          </section>
+        </aside>
+
+        <section class="stage" id="stage">
+          <canvas id="scene"></canvas>
+          <div class="stage-head">
+            <h1 id="stageTitle">Cylinder</h1>
+            <p id="stageSub">3D · circles stacked along z</p>
+          </div>
+          <div class="stage-foot">
+            <span class="hint">drag to orbit · scroll to zoom</span>
+            <span class="legend" aria-label="Axis colours">
+              <i class="dot x"></i>x
+              <i class="dot y"></i>y
+              <i class="dot z"></i>z
+              <i class="dot w"></i>w
+            </span>
+          </div>
+          <div class="vignette" aria-hidden="true"></div>
+        </section>
+
+        <aside class="panel readout" id="readout"></aside>
+      </main>
+    </div>
+
+    <noscript>
+      <p style="padding: 2rem; color: #e8ecf7">
+        This visualiser needs JavaScript. The same mathematics runs in a terminal:
+        <code>npm run measure</code>.
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
