@@ -89,11 +89,3 @@ export function makeProjector(angles = {}, distance = 6) {
     }
   };
 }
-
-/** Rotate and project a single point — handy for axes and small checks. */
-export function projectPoint(x, y, z, w, angles, distance) {
-  const src = new Float32Array([x, y, z, w]);
-  const dst = new Float32Array(3);
-  makeProjector(angles, distance)(src, dst);
-  return [dst[0], dst[1], dst[2]];
-}

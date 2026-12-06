@@ -576,6 +576,33 @@ input[type="range"]:disabled {
 .dot.z { background: var(--mz); box-shadow: 0 0 8px var(--mz); }
 .dot.w { background: var(--mw); box-shadow: 0 0 8px var(--mw); }
 
+.fatal {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(5, 6, 12, 0.92);
+}
+
+.fatal b {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.fatal span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fatal code {
+  font-family: var(--mono);
+  color: var(--accent);
+}
+
 .vignette {
   position: absolute;
   inset: 0;
