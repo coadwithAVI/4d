@@ -1,0 +1,15 @@
+# Ignore build and dependency output
+node_modules/
+dist/
+.vite/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Local env
+.env
+.env.local
