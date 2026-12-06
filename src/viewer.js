@@ -101,6 +101,8 @@ export class View4D {
     this.renderer.setClearColor(0x05060c, 1);
 
     this.scene = new THREE.Scene();
+    this.mode = 'webgl';
+
     this.modelGroup = new THREE.Group();
     this.axesGroup = new THREE.Group();
     this.scene.add(this.modelGroup, this.axesGroup);

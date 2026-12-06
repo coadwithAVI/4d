@@ -66,6 +66,24 @@ npm run build      # static site in dist/ (relative paths, deploy anywhere)
 npm run preview    # serve the build
 ```
 
+### If the stage stays empty
+
+The stage is drawn with WebGL2. If the browser will not give it a context — hardware
+acceleration switched off, an old blocklisted GPU — the app no longer gives up: it falls
+back to drawing the same geometry on a plain 2D canvas (no bloom, but every slider, the
+shape list and the measurements still work). The words "Software renderer" in the corner
+of the stage tell you that is what happened. Add `?canvas` to the URL to force that path
+and compare.
+
+For the smooth version, turn hardware acceleration back on:
+
+* Chrome / Chromium — `chrome://gpu` should say **WebGL: Hardware accelerated**. If it says
+  *Disabled*, open `chrome://settings/system` and enable **Use hardware acceleration when
+  available**, then restart the browser.
+* Firefox — `about:config`, set `webgl.disabled` to `false` and `webgl.force-enabled` to
+  `true`.
+* Either way, `npm run measure` needs no GPU at all.
+
 ## What you can change
 
 **01 · Choose the object** — circle, cylinder, spherinder, cubinder, tesseract.
@@ -169,6 +187,7 @@ src/measures.js       the mathematics — shapes, formulas, the reporting model
 src/math4d.js         4D rotations and the 4D → 3D perspective projection
 src/geometry.js       every object as a stack of 3D pages written in 4D
 src/viewer.js         three.js scene, materials, bloom, the frame loop
+src/viewer2d.js       the same scene on a 2D canvas, for machines without WebGL2
 src/ui.js             the control panel and the measurement readout
 src/style.css         the styling
 cli/measure.js        the terminal version that asks you for the lengths
